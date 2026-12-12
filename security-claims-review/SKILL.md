@@ -55,7 +55,7 @@ Check every statement about:
 - Data handling: what's collected, stored, logged, shared, retained, or deleted, and where it's stored.
 - Privacy and visibility: who can see what, including the provider's own staff.
 - Compliance and certifications, such as SOC 2, ISO 27001, GDPR, or HIPAA.
-- Guarantees and absolutes, such as "never," "always," "can't," "zero-knowledge," "end-to-end," or "secure by default."
+- Guarantees and absolutes, such as "never," "always," "can't," "end-to-end," or "secure by default."
 - What a code sample or procedure protects against, such as "this verifies that requests come from us."
 
 Implied claims count. "Because the token is stored in the keychain, other apps can't read it" claims where the token is stored and what that prevents. List them as two claims when a source could support one but not the other.
