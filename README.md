@@ -29,8 +29,6 @@ Use the [security-claims-review skill](security-claims-review/SKILL.md) to check
 
 It finds every claim about encryption, access, data handling, privacy, compliance, and guarantees, and checks each one against sources you choose. Each claim gets a status: Supported, Partly supported, Contradicted, Unsupported, or Not checked. Supported claims come with the source passage that backs them, and open questions are written so you can send them straight to your security team.
 
-The two skills work independently. Structural review flags an example that doesn't do what its text says, even when the mismatch affects security. Security claims review checks whether each security claim is backed by a source. Neither one audits the security of your product or code.
-
 ## Install and use
 
 Copy a skill's directory into your agent's skills location. For example, from a local clone of this repository, install both skills for personal use in Claude Code:
