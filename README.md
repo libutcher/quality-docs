@@ -29,13 +29,19 @@ Use the [security-claims-review skill](security-claims-review/SKILL.md) to check
 
 It finds every claim about encryption, access, data handling, privacy, compliance, and guarantees, and checks each one against sources you choose. Each claim gets a status: Supported, Partly supported, Contradicted, Unsupported, or Not checked. Supported claims come with the source passage that backs them, and open questions are written so you can send them straight to your security team.
 
+### Docs drafting
+
+Use the [docs-drafting skill](docs-drafting/SKILL.md) to write or update developer documentation from a ticket, a spec, screenshots, or code.
+
+It gathers your sources, shows you a plan and the questions its sources can't answer, and then drafts the page to your style guide. It uses exact UI labels from screenshots, leaves out facts nobody has confirmed, and hands back notes on its sources, open questions, check results, and what to test in the product. It stops at a local draft, so committing and opening a pull request stay with you.
+
 ## Install and use
 
-Copy a skill's directory into your agent's skills location. For example, from a local clone of this repository, install both skills for personal use in Claude Code:
+Copy a skill's directory into your agent's skills location. For example, from a local clone of this repository, install all three skills for personal use in Claude Code:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -R structural-review security-claims-review ~/.claude/skills/
+cp -R structural-review security-claims-review docs-drafting ~/.claude/skills/
 ```
 
 To use a skill only in one project, copy its directory into that project's `.claude/skills/` instead.
@@ -64,6 +70,22 @@ Tell the skill which sources count as authoritative, in any of these ways:
 
 A source can be a link, a file or folder in the repository, or a location in a connected app such as Notion, Confluence, or Google Drive. The skill can search an app only if your agent is connected to it. Without any of these, the skill searches whatever it can reach and says so at the top of the review.
 
+### Use docs drafting
+
+Ask your agent, for example:
+
+> Update the webhooks guide for ticket DOCS-123 using the docs-drafting skill.
+
+The skill stops to show its plan and questions before it drafts. To skip that step, say so, for example "Just draft it." It still leaves out anything it can't confirm and lists it in its notes.
+
+Tell the skill where to find information, in any of these ways:
+
+- Name sources in your request, such as a ticket key, a spec link, or attached screenshots.
+- List them in a `drafting-sources.md` file in the repository that contains the docs. To start, copy [`sources-template.md`](docs-drafting/sources-template.md). Organize it by the question each source answers, such as product behavior, UI labels, and terms, and list internal names with the customer-facing terms to use instead.
+- List them in your agent's standing instructions, such as `CLAUDE.md` or `AGENTS.md`.
+
+The skill finds your style guide the same way structural review does.
+
 ### If your agent doesn't find a skill
 
 Skill discovery and installation paths vary by agent. If your agent doesn't recognize a skill, point it to that skill's `SKILL.md` file. Avoid installing conflicting versions with the same skill name.
@@ -84,7 +106,7 @@ To try structural review, review the intentionally flawed [webhook guide](exampl
 
 ## More skills
 
-This repository currently contains **two skills**. Future independent skills may cover technical accuracy and style and voice, as well as other content types.
+This repository currently contains **three skills**. Future independent skills may cover technical accuracy and style and voice, as well as other content types.
 
 ## Contributing
 
