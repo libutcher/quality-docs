@@ -110,7 +110,7 @@ Read the entire draft once before commenting. Identify the intended audience, th
 2. **Never invent facts.** Don't invent product behavior, defaults, limits, versions, requirements, source-code details, or references. Turn uncertainty into a question for an SME.
 3. **Don't answer your own questions in a fix.** When a fix depends on something you've asked in Missing information, point to the question instead of supplying the answer, for example: "If the limits differ by plan, add a column for each plan (see Missing information)." In a suggested code sample or checklist, include only names, values, and requirements that the draft states without contradicting itself. Where the draft is silent or contradicts itself, use a placeholder.
 4. **Quote and locate.** Give the section and, when available, reliable line numbers, and quote the exact words. For missing content, name the insertion point. Never invent line numbers.
-5. **Suggest the smallest useful fix.** Preserve the author's voice, terminology, and meaning. Don't rewrite the whole draft unless the author asks.
+5. **Suggest the smallest useful fix.** Preserve the author's voice, terminology, and meaning. Don't rewrite the whole draft unless the author asks. When you suggest replacement text, read it with the sentences around it, and make sure it doesn't repeat nearby wording or a fact stated elsewhere on the page. The author may paste it in as written.
 6. **Report each issue once,** under the pass that best describes the underlying problem.
 7. **Stay in scope.** Don't perform a security audit, a full style-guide compliance review, or an implementation-level accuracy review unless the author asks for one.
 8. **Return the review in your reply,** not as a separate file, unless the author asks for one.
@@ -156,6 +156,6 @@ List the remaining meaningful issues, grouped by review pass. Quote the relevant
 
 ### Missing information
 
-List questions for an SME, the implementation, or another authoritative source. Write each question so the author can paste it into Slack, Jira, or an agent. Combine related questions, refer to findings instead of restating them, and don't presume the answer. Omit this section if nothing needs clarification.
+List questions for an SME, the implementation, or another authoritative source. The author will paste each question into Slack, Jira, or an agent, so write it to make sense to someone who hasn't read the review. Give only the context the question needs, not the finding's full problem. If a question relates to a finding, put the reference after the question, for example "(Fix first 2)", so the author can leave it out when pasting. Combine related questions, and don't presume the answer. Omit this section if nothing needs clarification.
 
 Before you return the review, compare each suggested fix with these questions, and rewrite any fix that assumes an answer to one of them.
