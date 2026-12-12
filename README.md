@@ -4,7 +4,9 @@ Find the issues that keep developers from succeeding with your documentation, fr
 
 **quality-docs** is a growing collection of independent agent skills informed by the editorial practices of a staff-level technical writer specializing in developer documentation. Use each skill on its own to get focused feedback without adopting an entire workflow.
 
-## Available now: Structural review
+## Available now
+
+### Structural review
 
 Use the [structural-review skill](structural-review/SKILL.md) to review drafts before peer or subject matter expert review, or to improve existing documentation.
 
@@ -21,18 +23,26 @@ It checks whether:
 
 The skill prioritizes problems that could confuse or block developers. It suggests focused fixes, preserves the author's voice, and turns unverified technical details into questions rather than guesses.
 
+### Security claims review
+
+Use the [security-claims-review skill](security-claims-review/SKILL.md) to check the security, privacy, and data-handling claims in a documentation draft.
+
+It finds every claim about encryption, access, data handling, privacy, compliance, and guarantees, and checks each one against sources you choose. Each claim gets a status: Supported, Partly supported, Contradicted, Unsupported, or Not checked. Supported claims come with the source passage that backs them, and open questions are written so you can send them straight to your security team.
+
 ## Install and use
 
-Copy the `structural-review` directory into your agent's skills location. For example, from a local clone of this repository, install it for personal use in Claude Code:
+Copy a skill's directory into your agent's skills location. For example, from a local clone of this repository, install both skills for personal use in Claude Code:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -R structural-review ~/.claude/skills/
+cp -R structural-review security-claims-review ~/.claude/skills/
 ```
 
-To use it only in one project, copy the directory into that project's `.claude/skills/` instead.
+To use a skill only in one project, copy its directory into that project's `.claude/skills/` instead.
 
-Then ask your agent:
+### Use structural review
+
+Ask your agent:
 
 > Review this draft using the structural-review skill. Focus on what could prevent a developer from understanding the page or completing the task. Don't rewrite the whole document.
 
@@ -40,7 +50,23 @@ You can paste the draft, or give the agent a file path, a URL, several pages, or
 
 To apply your project's style guide, name it in your request or keep it in the repository that contains the docs, for example as `STYLE.md`, as editorial conventions in `CONTRIBUTING.md`, or as a Vale configuration. The skill looks for one before it reviews and names the guide it applied at the top of the review. Without one, it uses the [Google developer documentation style guide](https://developers.google.com/style/) as a general reference. To apply the same guide to every review, name it in your agent's standing instructions, such as `CLAUDE.md` or `AGENTS.md`.
 
-Skill discovery and installation paths vary by agent. If your agent doesn't recognize the skill, point it to [`structural-review/SKILL.md`](structural-review/SKILL.md). Avoid installing conflicting versions with the same skill name.
+### Use security claims review
+
+Ask your agent:
+
+> Check the security claims in this draft using the security-claims-review skill.
+
+Tell the skill which sources count as authoritative, in any of these ways:
+
+- Name them in your request.
+- List them in a `security-sources.md` file in the repository that contains the docs. To start, copy [`sources-template.md`](security-claims-review/sources-template.md).
+- List them in your agent's standing instructions, such as `CLAUDE.md` or `AGENTS.md`.
+
+A source can be a link, a file or folder in the repository, or a location in a connected app such as Notion, Confluence, or Google Drive. The skill can search an app only if your agent is connected to it. Without any of these, the skill searches whatever it can reach and says so at the top of the review.
+
+### If your agent doesn't find a skill
+
+Skill discovery and installation paths vary by agent. If your agent doesn't recognize a skill, point it to that skill's `SKILL.md` file. Avoid installing conflicting versions with the same skill name.
 
 ## Review principles
 
@@ -54,11 +80,11 @@ The skills are designed to support, not replace, a technical writer's judgment.
 
 ## Try the example
 
-Review the intentionally flawed [webhook guide](examples/webhooks-before.md) using the structural-review skill. Give your agent only the skill and draft; then compare its feedback with the [expected findings and evaluation rubric](examples/webhooks-expected-findings.md).
+To try structural review, review the intentionally flawed [webhook guide](examples/webhooks-before.md) with it. Give your agent only the skill and draft; then compare its feedback with the [expected findings and evaluation rubric](examples/webhooks-expected-findings.md).
 
 ## More skills
 
-This repository currently contains **one skill**. Future independent skills may cover technical accuracy, security, and style and voice, as well as other content types.
+This repository currently contains **two skills**. Future independent skills may cover technical accuracy and style and voice, as well as other content types.
 
 ## Contributing
 
