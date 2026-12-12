@@ -8,10 +8,10 @@ description: >-
   whether a page is clear, complete, or ready for subject matter expert
   review, or to review documentation changes in a pull request. Finds
   problems with audience fit, organization, missing steps, misleading
-  examples, contradictions, terminology, and accessibility, and returns
-  prioritized, actionable findings without rewriting the document. Not for
-  verifying that code runs, a security audit, or a full style-guide
-  compliance audit.
+  examples, contradictions, terminology, plain language, and accessibility,
+  and returns prioritized, actionable findings without rewriting the
+  document. Not for verifying that code runs, a security audit, or a full
+  style-guide compliance audit.
 ---
 
 # Structural review
@@ -33,9 +33,11 @@ The draft might be pasted, attached, given as a file path or URL, or be a set of
 
 ## What good developer documentation does
 
+The standard, as the technical writer behind this skill puts it: "Accuracy alone isn't enough. Accurate information can be unclear without logical organization, plain language, and consistency. Use simple words and active voice, so who is doing the action is clear. Don't write around what you mean."
+
 Hold the draft to this standard:
 
-- **Clear.** Plain, direct, precise language that readers understand without interpreting ambiguous wording. Accuracy isn't sufficient on its own.
+- **Clear.** Plain, direct, precise language that readers understand without interpreting ambiguous wording.
 - **Organized for the reader.** Follows the reader's task or information-seeking path, introducing complexity when readers need it.
 - **Focused on the reader's actions.** Task-oriented content leads with what the reader can do or accomplish, not with what the product can do. Reference and conceptual content can describe system behavior directly.
 - **Usable.** Tells developers what they need before starting, what to do, what to expect, and how to tell whether they succeeded.
@@ -83,6 +85,7 @@ Read the entire draft once before commenting. Identify the intended audience, th
 
 - Do any statements contradict each other, including numbers, defaults, limits, versions, or names? Quote the conflicting statements together.
 - Does each conclusion follow from the information before it, and are causal relationships explained?
+- Does each longer conceptual section open with a clear thesis statement, so readers know its point before the details?
 - Is each product feature, object, or concept called by one name? Are distinct concepts kept distinct, and are terms used with their standard technical meaning?
 - Are unfamiliar terms and acronyms explained or linked for this audience?
 - Is any statement ambiguous enough to support more than one interpretation?
@@ -96,9 +99,22 @@ Read the entire draft once before commenting. Identify the intended audience, th
 - Is an example more complex than the point it illustrates?
 - Don't claim that code works unless you've run it.
 
-### 6. Clarity, scannability, and accessibility
+### 6. Plain language
 
-- Flag a sentence only when a change makes its meaning clearer, more accurate, or more consistent. Common causes: passive voice that hides who acts, ambiguous pronouns, stacked nouns, misplaced modifiers, unnecessary hedging, jargon where a familiar term is equally precise, long sentences that combine distinct ideas, nonparallel steps or headings, and punctuation that changes meaning. Don't suggest edits because another phrasing sounds smoother or matches your style.
+Flag sentences that could be simpler or clearer. Look for:
+
+- Passive voice that hides who acts.
+- Stacked nouns, ambiguous pronouns, and misplaced modifiers.
+- Unnecessary hedging.
+- Jargon where a common word works just as precisely.
+- Long sentences that combine distinct ideas.
+- Nonparallel steps, lists, or headings.
+- Grammar or punctuation that changes or obscures meaning.
+
+Flag a sentence only when your fix makes the meaning clearer, more accurate, or more consistent, not just different. Don't suggest an edit because another phrasing sounds smoother or matches your style.
+
+### 7. Scannability and accessibility
+
 - Can readers understand the page's structure from its headings? Are headings descriptive and logically nested, and are long passages broken up where that helps?
 - Is link text meaningful out of context? Do instructions work without relying only on color or position, and is information in images or diagrams also available in text?
 - Are notes and warnings placed where readers need them and reserved for information that matters?
