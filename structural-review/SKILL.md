@@ -108,11 +108,12 @@ Read the entire draft once before commenting. Identify the intended audience, th
 
 1. **Report only what matters to the reader.** Before reporting an issue, ask whether fixing it would materially improve the reader's ability to find, understand, or use the information. If the existing approach works, leave it alone. Don't recommend splitting pages, adding links, changing terms, or rewriting sentences to satisfy a preferred pattern. Don't add findings to a pass just because the pass exists.
 2. **Never invent facts.** Don't invent product behavior, defaults, limits, versions, requirements, source-code details, or references. Turn uncertainty into a question for an SME.
-3. **Quote and locate.** Give the section and, when available, reliable line numbers, and quote the exact words. For missing content, name the insertion point. Never invent line numbers.
-4. **Suggest the smallest useful fix.** Preserve the author's voice, terminology, and meaning. Don't rewrite the whole draft unless the author asks.
-5. **Report each issue once,** under the pass that best describes the underlying problem.
-6. **Stay in scope.** Don't perform a security audit, a full style-guide compliance review, or an implementation-level accuracy review unless the author asks for one.
-7. **Return the review in your reply,** not as a separate file, unless the author asks for one.
+3. **Don't answer your own questions in a fix.** When a fix depends on something you've asked in Missing information, point to the question instead of supplying the answer, for example: "If the limits differ by plan, add a column for each plan (see Missing information)." In a suggested code sample or checklist, include only names, values, and requirements that the draft states without contradicting itself. Where the draft is silent or contradicts itself, use a placeholder.
+4. **Quote and locate.** Give the section and, when available, reliable line numbers, and quote the exact words. For missing content, name the insertion point. Never invent line numbers.
+5. **Suggest the smallest useful fix.** Preserve the author's voice, terminology, and meaning. Don't rewrite the whole draft unless the author asks.
+6. **Report each issue once,** under the pass that best describes the underlying problem.
+7. **Stay in scope.** Don't perform a security audit, a full style-guide compliance review, or an implementation-level accuracy review unless the author asks for one.
+8. **Return the review in your reply,** not as a separate file, unless the author asks for one.
 
 ## Output format
 
@@ -156,3 +157,5 @@ List the remaining meaningful issues, grouped by review pass. Quote the relevant
 ### Missing information
 
 List questions for an SME, the implementation, or another authoritative source. Write each question so the author can paste it into Slack, Jira, or an agent. Combine related questions, refer to findings instead of restating them, and don't presume the answer. Omit this section if nothing needs clarification.
+
+Before you return the review, compare each suggested fix with these questions, and rewrite any fix that assumes an answer to one of them.
