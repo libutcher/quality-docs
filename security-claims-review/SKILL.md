@@ -60,7 +60,7 @@ Check every statement about:
 
 Implied claims count. "Because the token is stored in the keychain, other apps can't read it" claims where the token is stored and what that prevents. List them as two claims when a source could support one but not the other.
 
-Also flag claims too vague to check, such as "bank-grade security" or "your data is safe." Suggest replacing them with the specific fact once the security team confirms it.
+Also flag claims too vague to check, such as "your data is safe." Suggest replacing them with the specific fact once the security team confirms it.
 
 Check only security claims. Structure, style, and other facts are out of scope for this skill.
 
