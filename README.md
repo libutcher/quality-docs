@@ -36,7 +36,9 @@ Then ask your agent:
 
 > Review this draft using the structural-review skill. Focus on what could prevent a developer from understanding the page or completing the task. Don't rewrite the whole document.
 
-To apply your project's style guide, name it in your request or keep it in the repository, for example as `STYLE.md`, in `CONTRIBUTING.md`, or as a Vale configuration. The skill looks for one before it reviews. Without one, it uses the [Google developer documentation style guide](https://developers.google.com/style/) as a general reference.
+You can paste the draft, or give the agent a file path, a URL, several pages, or a pull request that changes documentation.
+
+To apply your project's style guide, name it in your request or keep it in the repository that contains the docs, for example as `STYLE.md`, as editorial conventions in `CONTRIBUTING.md`, or as a Vale configuration. The skill looks for one before it reviews and names the guide it applied at the top of the review. Without one, it uses the [Google developer documentation style guide](https://developers.google.com/style/) as a general reference. To apply the same guide to every review, name it in your agent's standing instructions, such as `CLAUDE.md` or `AGENTS.md`.
 
 Skill discovery and installation paths vary by agent. If your agent doesn't recognize the skill, point it to [`structural-review/SKILL.md`](structural-review/SKILL.md). Avoid installing conflicting versions with the same skill name.
 
