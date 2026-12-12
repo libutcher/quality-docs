@@ -33,7 +33,7 @@ The draft might be pasted, attached, given as a file path or URL, or be a set of
 
 ## What good developer documentation does
 
-The standard, as the technical writer behind this skill puts it: "Accuracy alone isn't enough. Accurate information can be unclear without logical organization, plain language, and consistency. Use simple words and active voice, so who is doing the action is clear. Technical writing should never feel like reading tea leaves."
+The standard, as the technical writer behind this skill puts it: "Accuracy alone isn't enough. Accurate information can be unclear without logical organization, plain language, and consistency. Use simple words and active voice, so who is doing the action is clear. Don't write around what you mean."
 
 Hold the draft to this standard:
 
