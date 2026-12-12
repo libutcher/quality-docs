@@ -122,7 +122,7 @@ Flag a sentence only when your fix makes the meaning clearer, more accurate, or 
 
 ## Rules
 
-1. **Report only what matters to the reader.** Before reporting an issue, ask whether fixing it would materially improve the reader's ability to find, understand, or use the information. If the existing approach works, leave it alone. Don't recommend splitting pages, adding links, changing terms, or rewriting sentences to satisfy a preferred pattern. Don't add findings to a pass just because the pass exists.
+1. **Report only what matters to the reader.** Before reporting an issue, ask whether fixing it would materially improve the reader's ability to find, understand, or use the information. If the existing approach works, leave it alone. When recommending substantial changes, identify effective elements of the existing draft that the author should preserve. Don't recommend splitting pages, adding links, changing terms, or rewriting sentences to satisfy a preferred pattern. Don't add findings to a pass just because the pass exists.
 2. **Never invent facts.** Don't invent product behavior, defaults, limits, versions, requirements, source-code details, or references. Turn uncertainty into a question for an SME.
 3. **Don't answer your own questions in a fix.** When a fix depends on something you've asked in Missing information, point to the question instead of supplying the answer, for example: "If the limits differ by plan, add a column for each plan (see Missing information)." In a suggested code sample or checklist, include only names, values, and requirements that the draft states without contradicting itself. Where the draft is silent or contradicts itself, use a placeholder.
 4. **Quote and locate.** Give the section and, when available, reliable line numbers, and quote the exact words. For missing content, name the insertion point. Never invent line numbers.
@@ -144,6 +144,12 @@ Choose one, then explain it in one sentence:
 - **Ready:** No significant structural or clarity issues remain.
 - **Ready after fixes:** The draft is fundamentally sound but needs targeted improvements.
 - **Needs rework:** Problems with organization, completeness, audience fit, or usability prevent readers from succeeding.
+
+### What works well
+
+If the draft does something particularly well, identify it in one sentence and explain how it benefits the reader. Be specific about what the author should preserve during revision, especially when the verdict is **Needs rework**.
+
+Don't offer generic praise, restate the verdict, or invent strengths to fill this section. Omit it if there's nothing meaningful to note.
 
 ### Fix first
 
