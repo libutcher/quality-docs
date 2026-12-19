@@ -4,7 +4,7 @@
 
 I created these skills with two goals in mind:
 
-1. To help technical writers work faster, while preserving their human voice. With AI increasing the velocity of engineering work, it's become increasingly difficult to have adequate time for peer review. Catching major structural and fact-checking issues early through automated self review helps to avoid the kind of edits at deadline that can be time-intensive to fix. 
+1. To help technical writers work faster while preserving their human voice. As AI accelerates engineering work, it's become harder to have adequate time for peer review. Catching major structural and fact-checking issues early helps writers avoid time-consuming revisions just before deadline.
 
 2. To help non-writers generate drafts informed by technical writing best practices. AI often creates poorly organized documentation that can be difficult for human readers to parse and sometimes includes claims not backed by facts. The review skills can be applied to generated drafts to improve logic, organization, consistency, and clarity, as well as check for hallucinations.
 
@@ -12,29 +12,33 @@ I created these skills with two goals in mind:
 
 ### Structural review
 
-Use the [structural-review skill](structural-review/SKILL.md) to review drafts for the following:
+Use the [structural-review skill](structural-review/SKILL.md) to check the following:
 
 - Clear, consistent language
 - Parallel steps, lists, and headings
 - Logically nested headings that help the user to understand the content
 - Meaningful link text
 - Information in images and diagrams also available in text
-- Active voice and adherence to a style guide of your choice
-- Unnecessary jargon, long sentences that combine distinct ideas
-- Whether the organization of the article suits the content type (for example, task-oriented documentation leads with what the user can do, while reference and conceptual docs lead with describing the product)
+- Active voice that doesn't hide who or what is taking the action
+- Unnecessary jargon that could be replaced with plain language
+- Long sentences that combine distinct ideas
+- Whether the organization of the article suits the content type (for example, task-oriented documentation leads with what the user can do, while reference and conceptual docs begin by describing the product)
 - Whether the organization follows a logical order and meets the user's needs, introducing complexity progressively at the appropriate time
 - Whether the user has what they need before starting and knows how to tell when they've succeeded
-- Whether the workflow described is complete, such as unexplained transitions, missing information, ideas introduced but never explained, or areas where the user could get stuck
-- Clear examples introduced at the appropriate moment
+- Whether the workflow described is complete, flagging unexplained transitions, missing information, ideas introduced but never explained, and areas where the user could get stuck
+- Examples make sense and are introduced at the appropriate moment
 - Any duplication that can be removed or overexplanation that could be simplified
 
-The skill prioritizes fixes that meaningfully impact the reader, and suggests the smallest possible fix to preserve the author's voice. It's designed to avoid making edits to smooth the style to match the agent's voice, and to avoid inventing facts. 
+The skill prioritizes fixes that meaningfully impact the reader, and suggests the smallest possible change. It's designed to avoid smoothing the author's original voice and ask questions instead of inventing facts.
 
-It provides a verdict about whether the draft is ready to progress, shares what works well about the current draft first, then outputs a list of prioritized fixes including at most five "fix first" items, followed by "fix next" items, followed by information that may need further verification.
+#### Output
 
-### Limitations 
+The skill provides a verdict about whether the draft is ready to progress, shares what works well about the current draft first, then outputs a list of prioritized fixes. The fixes can include at most five "fix first" items, followed by a secondary list of "fix next" items, followed by information that may need further verification.
 
-The skill is meant to provide a high-level structural review to catch major issues early in the drafting process. It shouldn't be used as a substitute for a style linter, like Vale. While it may also catch style and grammar issues, it's designed to focus on organization and clarity.
+#### Limitations 
+
+The skill is meant to provide a high-level structural review to catch major issues early in the drafting process. It shouldn't be used as a substitute for a style linter. While it may also catch style and grammar issues, it's designed to focus on organization and clarity.
+
 ### Security claims review
 
 Use the [security-claims-review skill](security-claims-review/SKILL.md) to check the security, privacy, and data-handling claims in a documentation draft.
