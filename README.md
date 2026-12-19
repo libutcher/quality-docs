@@ -32,6 +32,9 @@ The skill prioritizes fixes that meaningfully impact the reader, and suggests th
 
 It provides a verdict about whether the draft is ready to progress, shares what works well about the current draft first, then outputs a list of prioritized fixes including at most five "fix first" items, followed by "fix next" items, followed by information that may need further verification.
 
+### Limitations 
+
+The skill is meant to provide a high-level structural review to catch major issues early in the drafting process. It shouldn't be used as a substitute for a style linter, like Vale. While it may also catch style and grammar issues, it's designed to focus on organization and clarity.
 ### Security claims review
 
 Use the [security-claims-review skill](security-claims-review/SKILL.md) to check the security, privacy, and data-handling claims in a documentation draft.
