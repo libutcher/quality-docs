@@ -1,6 +1,6 @@
 # quality-docs
 
-`quality-docs` is a collection of agent review skills I created to experiment with making my editorial expertise as a staff-level technical writer repeatable for AI-assisted developer documentation. 
+`quality-docs` is a collection of agent skills I created to experiment with turning my editorial practices as a staff-level technical writer into repeatable reviews of developer documentation.
 
 I created these skills with two goals in mind:
 
@@ -12,32 +12,34 @@ I created these skills with two goals in mind:
 
 ### Structural review
 
-Use the [structural-review skill](structural-review/SKILL.md) to check the following:
+Use the [structural-review skill](structural-review/SKILL.md) to check whether:
 
-- Clear, consistent language
-- Parallel steps, lists, and headings
-- Logically nested headings that help the user to understand the content
-- Meaningful link text
-- Information in images and diagrams also available in text
-- Active voice that doesn't hide who or what is taking the action
-- Unnecessary jargon that could be replaced with plain language
-- Long sentences that combine distinct ideas
-- Whether the organization of the article suits the content type (for example, task-oriented documentation leads with what the user can do, while reference and conceptual docs begin by describing the product)
-- Whether the organization follows a logical order and meets the user's needs, introducing complexity progressively at the appropriate time
-- Whether the user has what they need before starting and knows how to tell when they've succeeded
-- Whether the workflow described is complete, flagging unexplained transitions, missing information, ideas introduced but never explained, and areas where the user could get stuck
-- Examples make sense and are introduced at the appropriate moment
-- Any duplication that can be removed or overexplanation that could be simplified
+- The organization suits the content type (for example, task-oriented documentation leads with what the user can do).
+- The content follows a logical order that meets the user's needs and introduces complexity progressively at the appropriate time.
+- The user has what they need before starting and knows how to tell when they've succeeded.
+- The described workflow is complete, with no unexplained transitions, missing information, ideas introduced but never explained, or areas where the user could get stuck.
+- The language is clear, with active voice, consistent terminology, and sentence construction that doesn't hide meaning.
+- Examples make sense and are introduced at the appropriate moment.
+- Steps, lists, and headings are parallel.
+- Headings are logically nested and help the user understand the content.
+- Information in images and diagrams is also available in text.
+- Link text is meaningful.
 
-The skill prioritizes fixes that meaningfully impact the reader, and suggests the smallest possible change. It's designed to avoid smoothing the author's original voice and ask questions instead of inventing facts.
+The skill prioritizes fixes that meaningfully impact the reader and suggests the smallest possible change to preserve the author's original voice.
 
 #### Output
 
-The skill provides a verdict about whether the draft is ready to progress, shares what works well about the current draft first, then outputs a list of prioritized fixes. The fixes can include at most five "fix first" items, followed by a secondary list of "fix next" items, followed by information that may need further verification.
+The skill's review includes these sections:
+
+- **Verdict**: Whether the draft is Ready, Ready after fixes, or Needs rework, with a one-sentence explanation.
+- **What works well**: Something the draft does particularly well that the author should preserve. The skill omits this section if there's nothing meaningful to note.
+- **Fix first**: At most five issues, ordered by how likely they are to block, mislead, or confuse a developer. The skill omits this section if the verdict is Ready.
+- **Fix next**: The remaining meaningful issues, grouped by review pass.
+- **Missing information**: Questions for a subject matter expert or another authoritative source. The skill flags unverified information rather than inventing facts. It omits this section if nothing needs clarification.
 
 #### Limitations 
 
-The skill is meant to provide a high-level structural review to catch major issues early in the drafting process. It shouldn't be used as a substitute for a style linter. While it may also catch style and grammar issues, it's designed to focus on organization and clarity.
+The skill is meant to provide a high-level structural review to catch major organizational and clarity issues early in the drafting process. It shouldn't be used as a substitute for a style linter. 
 
 ### Security claims review
 
