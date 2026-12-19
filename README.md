@@ -6,7 +6,7 @@ I created these skills with two goals in mind:
 
 1. To help technical writers work faster while preserving their human voice. As AI accelerates engineering work, it's become harder to have adequate time for peer review. Catching major structural and fact-checking issues early helps writers avoid time-consuming revisions just before deadline.
 
-2. To help non-writers generate drafts informed by technical writing best practices. AI often creates poorly organized documentation that can be difficult for human readers to parse and sometimes includes claims not backed by facts. The review skills can be applied to generated drafts to improve logic, organization, consistency, and clarity, as well as check for hallucinations.
+2. To help non-writers generate drafts informed by technical writing best practices. AI often creates poorly organized documentation that can be difficult for human readers to parse and sometimes includes claims not backed by facts. The review skills can be applied to generated drafts to improve logic, organization, consistency, and clarity, and to identify unsupported security and privacy claims.
 
 ## Available now
 
