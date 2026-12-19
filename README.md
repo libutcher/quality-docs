@@ -1,8 +1,6 @@
 # quality-docs
 
-Find the issues that keep developers from succeeding with your documentation, from missing steps to confusing explanations and misleading examples.
-
-**quality-docs** is a growing collection of independent agent skills informed by the editorial practices of a staff-level technical writer specializing in developer documentation. Use each skill on its own to get focused feedback without adopting an entire workflow.
+`quality-docs` is a collection of agent skills I created to experiment with making my editorial judgment repeatable for AI-assisted documentation. 
 
 ## Available now
 
