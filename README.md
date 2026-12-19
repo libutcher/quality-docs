@@ -8,7 +8,7 @@ I created these skills with two goals in mind:
 
 2. To help non-writers generate drafts informed by technical writing best practices. AI often creates poorly organized documentation that can be difficult for human readers to parse and sometimes includes claims not backed by facts. The review skills can be applied to generated drafts to improve logic, organization, consistency, and clarity, and to identify unsupported security and privacy claims.
 
-## Available now
+## Available skills
 
 ### Structural review
 
@@ -31,7 +31,7 @@ The skill prioritizes fixes that meaningfully impact the reader and suggests the
 
 The skill's review includes these sections:
 
-- **Verdict**: Whether the draft is Ready, Ready after fixes, or Needs rework, with a one-sentence explanation.
+- **Verdict**: Whether the draft is ready, ready after fixes, or needs rework, with a one-sentence explanation.
 - **What works well**: Something the draft does particularly well that the author should preserve. The skill omits this section if there's nothing meaningful to note.
 - **Fix first**: At most five issues, ordered by how likely they are to block, mislead, or confuse a developer. The skill omits this section if the verdict is Ready.
 - **Fix next**: The remaining meaningful issues, grouped by review pass.
@@ -43,20 +43,37 @@ The skill is meant to provide a high-level structural review to catch major orga
 
 ### Security claims review
 
-Use the [security-claims-review skill](security-claims-review/SKILL.md) to check the security, privacy, and data-handling claims in a documentation draft.
+Use the [security-claims-review skill](security-claims-review/SKILL.md) to check the security, privacy, and data-handling claims in a developer documentation draft.
 
-It finds every claim about encryption, access, data handling, privacy, compliance, and guarantees, and checks each one against sources you choose. Each claim gets a status: Supported, Partly supported, Contradicted, Unsupported, or Not checked. Supported claims come with the source passage that backs them, and open questions are written so you can send them straight to your security team.
+It finds every claim about encryption, access, data handling, privacy, compliance, and guarantees, and checks each one against sources you choose. 
 
-## Install and use
+You can adjust the skill to use a more limited set of sources or allow it to check all available information as a fallback, such as the repository and any connected apps. The skill always identifies the sources it uses.
 
-Copy a skill's directory into your agent's skills location. For example, from a local clone of this repository, install both skills for personal use in Claude Code:
+#### Output
+
+The skill's review includes these sections:
+
+- **Summary**: The overall state of the page's security claims, with the number of claims for each status: supported, partly supported, contradicted, unsupported, or not checked.
+- **Fix first**: At most five claims, starting with contradicted claims, followed by the riskiest unsupported and partly supported claims. Each includes the source passage or what the skill searched, and a suggested fix or question to ask. The skill omits this section if no claim needs a fix.
+- **All claims**: A table of every claim in page order, with its status based on the supplied sources and the source passage that supports it or the gap.
+- **Questions for the security team**: Questions you can send to a security team member or another subject matter expert. The skill omits this section if nothing needs an answer.
+
+#### Limitations 
+
+The skill is limited in scope to the identified security claims and available sources. 
+
+Review the skill before use to check the included claims, how it prioritizes supplied sources, and how it determines when a source supports a claim. 
+
+## Install
+
+Copy a skill's directory into your agent's skills location. For example, to install both skills in Claude Code from a local clone of this repository:
 
 ```bash
 mkdir -p ~/.claude/skills
 cp -R structural-review security-claims-review ~/.claude/skills/
 ```
 
-To use a skill only in one project, copy its directory into that project's `.claude/skills/` instead.
+To use a skill only in one project, copy its directory into that project's `.claude/skills/` subfolder instead.
 
 ### Use structural review
 
