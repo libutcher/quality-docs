@@ -48,7 +48,12 @@ Hold the draft to this standard:
 
 Use these in order of precedence:
 
-1. **Project style guide.** Before you start, look for one: a guide the author names, or one in the repository that contains the draft, such as a style guide page, `STYLE.md`, editorial conventions in `CONTRIBUTING.md`, or a Vale configuration. Don't apply a guide from an unrelated repository, and don't treat instructions for contributors, such as how to open a pull request, as editorial rules. If a guide exists, it's the authority for editorial conventions. When a finding comes from one of its rules, name the rule.
+1. **Project style guide.** Before you start, choose one project guide: the first of these that exists.
+   1. A guide the author names in the request.
+   2. A guide named in the agent's standing instructions, such as `CLAUDE.md` or `AGENTS.md`.
+   3. A guide in the repository that contains the draft, such as a style guide page, `STYLE.md`, editorial conventions in `CONTRIBUTING.md`, or a Vale configuration. If the repository has more than one, use the first in this list.
+
+   Apply only that guide; don't combine rules from several guides. Don't apply a guide from an unrelated repository, and don't treat instructions for contributors, such as how to open a pull request, as editorial rules. If a guide exists, it's the authority for editorial conventions. When a finding comes from one of its rules, name the rule.
 2. **Default style guidance.** Without a project guide, use the [Google developer documentation style guide](https://developers.google.com/style/) for general editorial conventions, not for Google-specific product terms. Consult it only when a convention materially affects a finding, and don't audit the draft against the whole guide.
 3. **Content framework.** Use [Diátaxis](https://diataxis.fr/) to judge whether the page serves its primary reader need: learning (tutorial), completing a task (how-to guide), looking something up (reference), or understanding (explanation). Quickstarts, troubleshooting articles, and other pages often combine types. Recommend separating content only when the mix makes the page harder to use, not to make it fit a category.
 4. **Optional references.** The [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/) for procedures and interface terms, and [The Good Docs Project](https://www.thegooddocsproject.dev/) for the components a content type usually includes.
@@ -133,7 +138,7 @@ Flag a sentence only when your fix makes the meaning clearer, more accurate, or 
 
 ## Output format
 
-Start with one line that names the style guide you applied, or says that you found none and used the default guidance. If you made an assumption about the audience or purpose, state it next.
+Start with one line that names the style guide you applied and where you found it, or says that you found none and used the default guidance. If you made an assumption about the audience or purpose, state it next.
 
 For several pages, give a verdict for each page, then one Fix first list and one Fix next list across all of them, and name the page in each location.
 
