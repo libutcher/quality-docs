@@ -29,12 +29,12 @@ The draft might be pasted, attached, given as a file path or URL, or be a set of
 
 ## Sources
 
-Only an authoritative source can support a claim. Before you start, find out which sources count, in this order:
+Only an authoritative source can support a claim. Before you start, find out which sources count. Check each of the first three places below, and use every source they list together. If they disagree about whether a source counts, for example the author names a source that the sources file excludes, follow the place that comes first:
 
 1. **Sources the author names** in the request.
 2. **A sources file** named `security-sources.md` in the repository that contains the draft, at the root or in a `docs` folder. It lists the documents and connected-app locations that count as authoritative, any that don't, and who to ask. [`sources-template.md`](sources-template.md), next to this file, shows the format.
 3. **The agent's standing instructions**, such as `CLAUDE.md` or `AGENTS.md`, if they list security sources.
-4. **Anything available, as a fallback.** If none of the above exist, search the repository and any connected apps, such as Notion, Confluence, or Google Drive. Say at the top of the review that you used this fallback, because what you find there may not be authoritative.
+4. **Anything available, as a fallback.** Only if none of the above list any sources, search the repository and any connected apps, such as Notion, Confluence, or Google Drive. Say at the top of the review that you used this fallback, because what you find there may not be authoritative.
 
 If the author or a sources file names a source you can't reach, for example because a connector isn't set up, say so. Never claim to have searched a source you couldn't reach.
 
@@ -42,7 +42,7 @@ When you use a source:
 
 - A source supports a claim only if it says the same thing at least as strongly. A source that says data is encrypted in transit doesn't support "your data is always encrypted."
 - Prefer the most authoritative and most recent source. Note a source's date when it shows one. A design document may describe a plan that changed before release.
-- When two sources disagree, don't pick one. Report the conflict, and ask the security team which is current.
+- When two sources disagree about a fact, don't pick one, even if one was listed in a place that comes first. Report the conflict, and ask the security team which is current.
 - Don't count chat messages, meeting notes, tickets, or drafts as authoritative unless the author or a sources file says they count.
 - Never mark a claim Supported because it sounds right, matches general knowledge, or matches how similar products work.
 

@@ -8,6 +8,25 @@ I created these skills with two goals in mind:
 
 2. To help non-writers generate drafts informed by technical writing best practices. AI often creates poorly organized documentation that can be difficult for human readers to parse and sometimes includes claims not backed by facts. The review skills can be applied to generated drafts to improve logic, organization, consistency, and clarity, and to identify unsupported security and privacy claims.
 
+## Install `quality-docs` skills
+
+This repository currently contains two skills: [structural review](#structural-review) and [security claims review](#security-claims-review). 
+
+To use a skill, copy its directory into your agent skills folder.
+
+For example, to install both skills in Claude Code from a local clone of this repository:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R structural-review security-claims-review ~/.claude/skills/
+```
+
+If you only want to use a skill in a specific project, copy its directory into that project's skills subfolder instead.
+
+## Try the example
+
+To try structural review, review the intentionally flawed [webhook guide](examples/webhooks-before.md) with it. Give your agent only the skill and draft, then compare its feedback with the [expected findings and evaluation rubric](examples/webhooks-expected-findings.md).
+
 ## Available skills
 
 ### Structural review
@@ -26,6 +45,19 @@ Use the [structural-review skill](structural-review/SKILL.md) to check whether:
 - Link text is meaningful.
 
 The skill prioritizes fixes that meaningfully impact the reader and suggests the smallest possible change to preserve the author's original voice.
+
+#### Configuration
+
+The skill can use one style guide as a reference. It identifies which style guide to use in this order of precedence:
+
+1. A guide you name in your request.
+2. A guide named in your agent's standing instructions, such as `CLAUDE.md` or `AGENTS.md`.
+3. A guide in the repository that contains the docs, such as `STYLE.md`, editorial conventions in `CONTRIBUTING.md`, or a Vale configuration. If the repository has more than one, the skill uses the first in that order.
+4. If it finds none of these, the [Google developer documentation style guide](https://developers.google.com/style/), as a general reference.
+
+The skill doesn't combine guides. It names the guide it referenced, and where it found it, at the top of the review.
+
+To apply the same guide to every review, name it in your agent's standing instructions, such as `CLAUDE.md` or `AGENTS.md`.
 
 #### Output
 
@@ -47,7 +79,17 @@ Use the [security-claims-review skill](security-claims-review/SKILL.md) to check
 
 It finds every claim about encryption, access, data handling, privacy, compliance, and guarantees, and checks each one against sources you choose. 
 
-You can adjust the skill to use a more limited set of sources or allow it to check all available information as a fallback, such as the repository and any connected apps. The skill always identifies the sources it uses.
+#### Configuration
+
+Tell the skill which sources count as authoritative in any of these places. Before it reviews, the skill checks all three and uses every source they list. If they disagree about whether a source counts, the place higher in this list takes precedence:
+
+1. Sources you name in your request.
+2. A `security-sources.md` file in the repository that contains the docs, at the root or in a `docs` folder. To start, copy [`sources-template.md`](security-claims-review/sources-template.md).
+3. Your agent's standing instructions, such as `CLAUDE.md` or `AGENTS.md`, if they list security sources.
+
+If none of these list any sources, the skill falls back to searching the repository and any connected apps. It flags at the top of the review if it uses fallback sources.
+
+A source can be a link, a file or folder in the repository, or a location in a connected app such as Notion, Confluence, or Google Drive. The skill can search an app only if your agent is connected to it. The review always starts by listing the sources the skill searched, how it found each one, and any it couldn't reach.
 
 #### Output
 
@@ -62,64 +104,15 @@ The skill's review includes these sections:
 
 The skill is limited in scope to the identified security claims and available sources. 
 
-Review the skill before use to check the included claims, how it prioritizes supplied sources, and how it determines when a source supports a claim. 
-
-## Install
-
-Copy a skill's directory into your agent's skills location. For example, to install both skills in Claude Code from a local clone of this repository:
-
-```bash
-mkdir -p ~/.claude/skills
-cp -R structural-review security-claims-review ~/.claude/skills/
-```
-
-To use a skill only in one project, copy its directory into that project's `.claude/skills/` subfolder instead.
-
-### Use structural review
-
-Ask your agent:
-
-> Review this draft using the structural-review skill. Focus on what could prevent a developer from understanding the page or completing the task. Don't rewrite the whole document.
-
-You can paste the draft, or give the agent a file path, a URL, several pages, or a pull request that changes documentation.
-
-To apply your project's style guide, name it in your request or keep it in the repository that contains the docs, for example as `STYLE.md`, as editorial conventions in `CONTRIBUTING.md`, or as a Vale configuration. The skill looks for one before it reviews and names the guide it applied at the top of the review. Without one, it uses the [Google developer documentation style guide](https://developers.google.com/style/) as a general reference. To apply the same guide to every review, name it in your agent's standing instructions, such as `CLAUDE.md` or `AGENTS.md`.
-
-### Use security claims review
-
-Ask your agent:
-
-> Check the security claims in this draft using the security-claims-review skill.
-
-Tell the skill which sources count as authoritative, in any of these ways:
-
-- Name them in your request.
-- List them in a `security-sources.md` file in the repository that contains the docs. To start, copy [`sources-template.md`](security-claims-review/sources-template.md).
-- List them in your agent's standing instructions, such as `CLAUDE.md` or `AGENTS.md`.
-
-A source can be a link, a file or folder in the repository, or a location in a connected app such as Notion, Confluence, or Google Drive. The skill can search an app only if your agent is connected to it. Without any of these, the skill searches whatever it can reach and says so at the top of the review.
-
-### If your agent doesn't find a skill
-
-Skill discovery and installation paths vary by agent. If your agent doesn't recognize a skill, point it to that skill's `SKILL.md` file. Avoid installing conflicting versions with the same skill name.
+Review the skill before use to check the included claims, how it prioritizes supplied sources, and how it determines when a source supports a claim to make sure it meets your needs. 
 
 ## Review principles
 
-The skills are designed to support, not replace, a technical writer's judgment.
-
-- **Start with the reader.** Evaluate the documentation against the reader's goal, not a preferred template.
+- **Start with the reader.** Evaluate the documentation against the reader's needs, not a strict template.
 - **Find meaningful problems.** Prioritize missing steps, confusing explanations, contradictions, and misleading examples over cosmetic edits.
 - **Preserve the author's voice.** Suggest the smallest useful change for each issue.
-- **Don't invent product facts.** Identify what needs confirmation from an implementation or subject matter expert.
+- **Don't invent product facts.** Identify what needs confirmation from an authoritative source or subject matter expert.
 - **Use standards thoughtfully.** Respect project-specific guidance; use frameworks such as [Diátaxis](https://diataxis.fr/) to inform decisions, not dictate them.
-
-## Try the example
-
-To try structural review, review the intentionally flawed [webhook guide](examples/webhooks-before.md) with it. Give your agent only the skill and draft; then compare its feedback with the [expected findings and evaluation rubric](examples/webhooks-expected-findings.md).
-
-## More skills
-
-This repository currently contains **two skills**. Future independent skills may cover technical accuracy and style and voice, as well as other content types.
 
 ## Contributing
 
